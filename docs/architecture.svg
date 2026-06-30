@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="768" viewBox="0 0 1600 768" role="img" aria-labelledby="title desc">
+  <title id="title">Counter - file relationships and hierarchy</title>
+  <desc id="desc">Architecture diagram showing Angular bootstrap files, application shell, lazy-loaded pages, shared counter state, reusable components, validator helper, and localStorage persistence.</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 18 9 L 0 18 z" fill="#9fb1c6" />
+    </marker>
+
+    <style>
+      .bg {
+        fill: #1d1d1a;
+      }
+
+      .title {
+        fill: #f0f0ed;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+      }
+
+      .section {
+        fill: #c9c9bf;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .box {
+        fill: #42443f;
+        stroke: #a9aaa0;
+        stroke-width: 1.8;
+      }
+
+      .state-box {
+        fill: #075c4c;
+        stroke: #27caa8;
+        stroke-width: 2;
+      }
+
+      .component-box {
+        fill: #413891;
+        stroke: #9e98ee;
+        stroke-width: 2;
+      }
+
+      .storage-box {
+        fill: #42443f;
+        stroke: #c9c9bf;
+        stroke-width: 2;
+        stroke-dasharray: 8 7;
+      }
+
+      .label {
+        fill: #e7e7df;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+      }
+
+      .label-small {
+        fill: #c9c9bf;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 22px;
+        font-weight: 650;
+      }
+
+      .edge-label {
+        fill: #d6d6cf;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .arrow {
+        fill: none;
+        stroke: #9fb1c6;
+        stroke-width: 2.4;
+        marker-end: url(#arrow);
+      }
+
+      .plain-arrow {
+        fill: none;
+        stroke: #9fb1c6;
+        stroke-width: 2.4;
+      }
+
+      .muted {
+        fill: #bdbdb5;
+      }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="768" />
+
+  <text class="title" x="296" y="41">Counter — file relationships &amp; hierarchy</text>
+
+  <text class="section" x="296" y="81">Bootstrap · src/</text>
+
+  <rect class="box" x="296" y="94" width="312" height="64" rx="12" />
+  <text class="label" x="452" y="131" text-anchor="middle">main.ts</text>
+  <text class="label-small muted" x="452" y="154" text-anchor="middle">bootstraps App</text>
+
+  <rect class="box" x="644" y="94" width="312" height="64" rx="12" />
+  <text class="label" x="800" y="131" text-anchor="middle">app.config.ts</text>
+  <text class="label-small muted" x="800" y="154" text-anchor="middle">provideRouter</text>
+
+  <rect class="box" x="993" y="94" width="312" height="64" rx="12" />
+  <text class="label" x="1149" y="131" text-anchor="middle">app.routes.ts</text>
+  <text class="label-small muted" x="1149" y="154" text-anchor="middle">/up /down /reset · lazy</text>
+
+  <path class="arrow" d="M 609 126 L 641 126" />
+  <path class="arrow" d="M 957 126 L 990 126" />
+
+  <text class="section" x="296" y="192">Shell · src/app</text>
+
+  <rect class="box" x="448" y="206" width="708" height="74" rx="12" />
+  <text class="label" x="802" y="245" text-anchor="middle">app.ts — App shell</text>
+  <text class="label-small muted" x="802" y="267" text-anchor="middle">counter readout · nav · router-outlet</text>
+
+  <path class="arrow" d="M 988 174 L 855 200" />
+  <text class="edge-label" x="996" y="187">router config</text>
+
+  <text class="section" x="296" y="326">Pages · lazy-loaded · src/app/pages</text>
+
+  <rect class="box" x="296" y="340" width="322" height="78" rx="12" />
+  <text class="label" x="457" y="379" text-anchor="middle">up.ts</text>
+  <text class="label-small muted" x="457" y="402" text-anchor="middle">increase button</text>
+
+  <rect class="box" x="641" y="340" width="322" height="78" rx="12" />
+  <text class="label" x="802" y="379" text-anchor="middle">down.ts</text>
+  <text class="label-small muted" x="802" y="402" text-anchor="middle">decrease button</text>
+
+  <rect class="box" x="986" y="340" width="322" height="78" rx="12" />
+  <text class="label" x="1147" y="379" text-anchor="middle">reset.ts</text>
+  <text class="label-small muted" x="1147" y="402" text-anchor="middle">birthdate form</text>
+
+  <path class="arrow" d="M 620 280 L 466 337" />
+  <path class="arrow" d="M 802 280 L 802 337" />
+  <path class="arrow" d="M 984 280 L 1137 337" />
+  <text class="edge-label" x="822" y="317">renders</text>
+
+  <text class="section" x="296" y="502">Shared building blocks · core / components / helpers</text>
+
+  <rect class="state-box" x="296" y="515" width="304" height="82" rx="12" />
+  <text class="label" x="448" y="552" text-anchor="middle">core/counter.ts</text>
+  <text class="label-small muted" x="448" y="579" text-anchor="middle">state + persistence</text>
+
+  <rect class="component-box" x="632" y="515" width="212" height="82" rx="12" />
+  <text class="label" x="738" y="552" text-anchor="middle">button.ts</text>
+  <text class="label-small muted" x="738" y="579" text-anchor="middle">app-button</text>
+
+  <rect class="component-box" x="877" y="515" width="186" height="82" rx="12" />
+  <text class="label" x="970" y="552" text-anchor="middle">page.ts</text>
+  <text class="label-small muted" x="970" y="579" text-anchor="middle">app-page</text>
+
+  <rect class="component-box" x="1095" y="515" width="212" height="82" rx="12" />
+  <text class="label" x="1201" y="552" text-anchor="middle">over-18 validator</text>
+  <text class="label-small muted" x="1201" y="579" text-anchor="middle">helpers/ · age check</text>
+
+  <path class="arrow" d="M 456 418 L 430 511" />
+  <text class="edge-label" x="385" y="471">inject</text>
+
+  <path class="arrow" d="M 796 418 L 744 511" />
+  <text class="edge-label" x="810" y="471">compose</text>
+
+  <path class="arrow" d="M 1158 418 L 1200 511" />
+  <text class="edge-label" x="1166" y="471">validate</text>
+
+  <rect class="storage-box" x="296" y="623" width="228" height="51" rx="12" />
+  <text class="label" x="410" y="655" text-anchor="middle">localStorage</text>
+
+  <path class="arrow" d="M 411 598 L 411 620" />
+  <path class="arrow" d="M 428 622 L 428 600" />
+  <text class="edge-label" x="540" y="654">persist / restore</text>
+
+  <rect class="state-box" x="785" y="623" width="23" height="23" rx="4" />
+  <text class="edge-label" x="818" y="642">shared state</text>
+
+  <rect class="component-box" x="785" y="657" width="23" height="23" rx="4" />
+  <text class="edge-label" x="818" y="676">reusable building blocks</text>
+</svg>

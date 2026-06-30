@@ -1,0 +1,23 @@
+<app-page heading="Reset">
+  <p>Enter your birthdate. If you are over 18, the counter resets to 0.</p>
+
+  <form class="reset-form" [formGroup]="form" (ngSubmit)="submit()">
+    <label for="birthdate">Birthdate</label>
+    <input id="birthdate" type="date" formControlName="birthdate" />
+    <app-action-button type="submit">Validate</app-action-button>
+  </form>
+
+  @switch (status()) {
+    @case ('done') {
+      <p class="feedback feedback--ok" role="status">Done. The counter is back to 0.</p>
+    }
+    @case ('too-young') {
+      <p class="feedback feedback--error" role="alert">
+        You need to be over 18 to reset the counter.
+      </p>
+    }
+    @case ('missing') {
+      <p class="feedback feedback--error" role="alert">Please enter your birthdate.</p>
+    }
+  }
+</app-page>

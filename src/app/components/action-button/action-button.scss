@@ -1,0 +1,18 @@
+.btn {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #2c3e50;
+  border-radius: 6px;
+  background: #2c3e50;
+  color: #ffffff;
+
+  &:hover {
+    background: #1f2d3a;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(44, 62, 80, 0.35);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,18 @@
+<div class="app-shell">
+  <header class="app-header">
+    <p class="counter" aria-live="polite">
+      Counter: <span class="counter__value">{{ count() }}</span>
+      <span class="counter__step">step ×{{ step() }}</span>
+    </p>
+
+    <nav class="app-nav" aria-label="Pages">
+      <a routerLink="/up" routerLinkActive="is-active">Up</a>
+      <a routerLink="/down" routerLinkActive="is-active">Down</a>
+      <a routerLink="/reset" routerLinkActive="is-active">Reset</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <router-outlet />
+  </main>
+</div>
